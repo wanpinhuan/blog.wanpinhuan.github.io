@@ -1,18 +1,18 @@
 {
-    "title"
-    "subTitle""清风Blog--轻松时别忘了努力，忙碌时别忘了梦想。"
-    "avatarUrl""https://img.ilychina.com/file/7cee1c144ca00977af6f5.png"
-    "email""wanpinhuan@163.com"
-    "startSite""06/20/2024"
-15
-    "commentLabelColor""#006b75"
-[]
-    "i18n""CN"
-    "bottomText""转载文章请注明出处，谢谢!"
-    "themeMode""manual"
-    "dayTheme""light"
-    "nightTheme""dark",
-1
-    "needComment":1,
-    "GMEEK_VERSION""last"
+    "title": "清风 Blog",
+    "subTitle": "清风Blog--轻松时别忘了努力，忙碌时别忘了梦想。",
+    "avatarUrl": "https://img.ilychina.com/file/7cee1c144ca00977af6f5.png",
+    "email": "wanpinhuan@163.com",
+    "startSite": "06/20/2024",
+    "singlePage": [],
+    "onePageListNum": 15,
+    "commentLabelColor": "#006b75",
+    "i18n": "CN",
+    "bottomText": "转载文章请注明出处，谢谢!",
+    "themeMode": "manual",
+    "dayTheme": "light",
+    "nightTheme": "dark",
+    "showPostSource": 1,
+    "needComment": 1,
+    "GMEEK_VERSION": "last"
 }

@@ -2,6 +2,10 @@ name: build Gmeek
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "config.json"
+      - ".github/workflows/Gmeek.yml"
   issues:
     types: [opened, edited]
   schedule:
@@ -10,10 +14,12 @@ on:
 jobs:
   build:
     name: Generate blog
-    runs-on: ubuntu-20.04
-    if: ${{ github.event.repository.owner.id == github.event.sender.id || github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    if: ${{ github.event.repository.owner.id == github.event.sender.id || github.event_name == 'schedule' || github.event_name == 'push' }}
     permissions:
-      write-all
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -65,17 +71,20 @@ jobs:
           git push || echo "nothing to push"
           sleep 3
 
-      - name: Upload artifact
+      - name: Preserve custom domain
+        run: cp CNAME docs/CNAME
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "docs"
 
   deploy:
     name: Deploy blog
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     needs: build
     permissions:
-      contents: write
+      contents: read
       pages: write
       id-token: write
     concurrency:
